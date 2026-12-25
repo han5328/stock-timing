@@ -714,6 +714,7 @@
   <!-- TAB 2: 차트 -->
   <section id="tab-chart" class="panel">
     <div class="card">
+      <div id="chartStockHdr" class="card-hd" style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--sub);"></div>
       <div class="ctrl-row">
         <button class="seg-btn active" data-iv="1d">일봉</button>
         <button class="seg-btn" data-iv="1wk">주봉</button>
@@ -1167,6 +1168,11 @@
   function renderChart() {
     const s = state.stock;
     if (!s) return;
+    const hdrEl = document.getElementById("chartStockHdr");
+    if (hdrEl) {
+      const isUp = s.change >= 0;
+      hdrEl.innerHTML = `<div style="min-width:0;"><h2 style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><span>${esc(s.name)}</span><span class="qtkr" style="margin-left:0;">${esc(s.ticker)}</span></h2></div><div class="num" style="text-align:right;flex-shrink:0;"><div style="font-size:15px;font-weight:800;color:${isUp ? "var(--red)" : "var(--blue)"};">${fmtPrice(s.price, s.currency)}</div><div style="font-size:11px;font-weight:700;color:${isUp ? "var(--red)" : "var(--blue)"};">${isUp ? "▲ +" : "▼ "}${s.changePct.toFixed(2)}%</div></div>`;
+    }
     const isAgg = state.interval !== "1d";
     const all = getChartBars();
     if (!all.length) return;
