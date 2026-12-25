@@ -839,8 +839,9 @@
     setLoading(true);
     const errEl = document.getElementById("loadError");
     try {
-      const url = bust ? `./data.json?t=${Date.now()}` : "./data.json";
-      const r = await fetch(url, { cache: bust ? "no-store" : "default" });
+      // GitHub Pages 캐시(약 10분) 때문에 갱신 직후에도 이전 data.json 이 보일 수 있어 항상 새로 받는다
+      const url = `./data.json?t=${Date.now()}`;
+      const r = await fetch(url, { cache: "no-store" });
       if (!r.ok) throw new Error("HTTP " + r.status);
       const d = await r.json();
       if (!d || !d.stocks) throw new Error("data.json 형식 오류");
