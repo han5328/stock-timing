@@ -102,7 +102,7 @@ def main():
         errors["macro"] = str(e)
         macro = prev.get("macro") or {}
 
-    # 2) 12종 기본 종목 일봉
+    # 2) 13종 기본 종목 일봉
     def work(item):
         sym = item["symbol"]
         try:

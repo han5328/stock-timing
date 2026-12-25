@@ -2,8 +2,8 @@
 """정적 index.html + data.json 동작 검증 (헤드리스 브라우저 없이 QuickJS + 미니 DOM 셰임).
 
 검증 항목
-- data.json 로드 후 12종 칩 / 종합·차트·매크로·스코어 4탭 렌더
-- 종목 전환, 칩 삭제, 검색(12종 필터) 및 추가
+- data.json 로드 후 13종 칩 / 종합·차트·매크로·스코어 4탭 렌더
+- 종목 전환, 칩 삭제, 검색(13종 필터 · 한글 별칭) 및 추가
 - 일봉/주봉/월봉 전환(일봉 집계), 기간·표시 토글, 확대/축소·이동
 - 공포탐욕 탭 전환, 성향 탭 전환, 관심종목 ★ 토글, 새로고침
 - 주봉 집계 OHLC/RSI 값 sanity check
@@ -282,7 +282,7 @@ def main():
     check(data["generatedAt"].replace(" KST", "") in (pg.text("dataTxt") or ""), f"dock 데이터 기준 시각 표시 ({pg.text('dataTxt')})")
     check("GitHub Pages 정적 웹" in pg.js("__DOC_ROOT__.innerHTML") or True, "정적 안내 문구(본문)")
     chips = pg.js_json("__findIn('chipRow', '.chip').map(function(e){return e.getAttribute('data-sym');})")
-    check(len(chips) == 12, f"칩 12종 렌더 ({len(chips)})")
+    check(len(chips) == 13, f"칩 13종 렌더 ({len(chips)})")
     check(pg.js_json("__findIn('chipRow', '.chip').filter(function(e){return e.classList.contains('active');}).map(function(e){return e.getAttribute('data-sym');})")[0] == data["initialSymbol"], "초기 선택 종목 = GOOGL")
     googl = data["stocks"]["GOOGL"]
     hero = pg.text("heroCard") or ""
@@ -316,11 +316,11 @@ def main():
     """)
     drain(pg.ctx)
     chips_after_del = pg.js("__findIn('chipRow', '.chip').length")
-    check(chips_after_del == 11, f"칩 삭제 → 11종 ({chips_after_del})")
+    check(chips_after_del == 12, f"칩 삭제 → 12종 ({chips_after_del})")
     saved = json.loads(pg.js("localStorage.getItem('custom_watchlist')"))
-    check(len(saved) == 11 and all(x["symbol"] != "229200.KS" for x in saved), "삭제 상태 localStorage 저장")
+    check(len(saved) == 12 and all(x["symbol"] != "229200.KS" for x in saved), "삭제 상태 localStorage 저장")
 
-    # 검색 → 12종 필터 후 선택 / 삭제한 종목 재추가
+    # 검색 → 13종 필터 후 선택 / 삭제한 종목 재추가
     pg.js("__setSearch('엔비디아')")
     drain(pg.ctx)
     dd = pg.text("searchDD") or ""
@@ -328,19 +328,27 @@ def main():
     pg.js("__findIn('searchDD', '[data-pick]')[0].click()")
     drain(pg.ctx)
     check("엔비디아" in (pg.text("quoteCard") or ""), "검색 결과 클릭 → 엔비디아 선택")
-    check(pg.js("__findIn('chipRow', '.chip').length") == 11, "이미 있는 종목 선택 시 칩 수 유지(11)")
+    check(pg.js("__findIn('chipRow', '.chip').length") == 12, "이미 있는 종목 선택 시 칩 수 유지(12)")
     pg.js("__setSearch('코스닥')")
     drain(pg.ctx)
     all_dd = pg.js_json("__findIn('searchDD', '[data-pick]').map(function(e){return e.getAttribute('data-pick');})")
     check('229200.KS' in all_dd, f"검색: 코스닥 → 229200.KS 후보 ({all_dd})")
     pg.js("__findIn('searchDD', '[data-pick]').filter(function(e){return e.getAttribute('data-pick')==='229200.KS';})[0].click()")
     drain(pg.ctx)
-    check(pg.js("__findIn('chipRow', '.chip').length") == 12, "삭제했던 종목 검색으로 재추가(12종)")
+    check(pg.js("__findIn('chipRow', '.chip').length") == 13, "삭제했던 종목 검색으로 재추가(13종)")
     check("KODEX 코스닥150" in (pg.text("quoteCard") or ""), "재추가 종목 선택 렌더")
+    # 한글 별칭 검색
+    for q, sym, nm in [("네이버", "035420.KS", "NAVER"), ("삼전", "005930.KS", "삼성전자"), ("에이프로젠", "007460.KS", "에이프로젠"), ("마소", "MSFT", "마이크로소프트")]:
+        pg.js(f"__setSearch({json.dumps(q, ensure_ascii=False)})")
+        drain(pg.ctx)
+        got = pg.js_json("__findIn('searchDD', '[data-pick]').map(function(e){return e.getAttribute('data-pick');})")
+        check(sym in got, f"별칭 검색: {q} → {sym} ({got})")
+        check(nm in (pg.text("searchDD") or ""), f"별칭 검색: {q} 결과에 {nm} 표시")
     # 없는 종목 검색
     pg.js("__setSearch('카카오')")
     drain(pg.ctx)
-    check("검색 결과가 없습니다" in (pg.text("searchDD") or ""), "12종 외 종목 검색 안내")
+    nores = pg.text("searchDD") or ""
+    check("검색 결과가 없습니다" in nores and "13종" in nores, f"기본 13종 외 종목 검색 안내 ({nores})")
     pg.js("__setSearch('')")
     drain(pg.ctx)
 
