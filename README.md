@@ -5,7 +5,7 @@
 서버나 로그인 없이 GitHub Pages에서 바로 열립니다.
 
 - 페이지: `index.html` (단일 파일, 외부 라이브러리 없음)
-- 데이터: `data.json` (같은 폴더) — GitHub Actions가 매일 09:00 KST에 자동 갱신
+- 데이터: `data.json` (같은 폴더) — GitHub Actions가 한국장 마감 후(평일 16:07 KST)와 미국장 마감 후(화~토 06:17 KST)에 자동 갱신
 
 ## 구성
 
@@ -15,7 +15,7 @@
 | `data.json` | 13종 기본 종목 일봉(최근 250봉) + 매크로/공포탐욕 데이터 |
 | `fetch_data.py` | Yahoo Finance에서 최신 데이터를 받아 `data.json` 생성 (`requests`만 사용) |
 | `app.py` | 분석 로직 원본 (지표 계산 · 스코어 · 매크로 판단) — `fetch_data.py`가 그대로 재사용 |
-| `.github/workflows/update-data.yml` | 매일 00:00 UTC(09:00 KST) + 수동 실행(`workflow_dispatch`)으로 `data.json` 자동 커밋 |
+| `.github/workflows/update-data.yml` | 평일 07:07 UTC(16:07 KST) · 월~금 21:17 UTC(화~토 06:17 KST) + 수동 실행(`workflow_dispatch`)으로 `data.json` 자동 커밋 |
 | `tests/test_static_page.py` | 정적 페이지 동작 검증 스크립트 (선택: `pip install quickjs`) |
 
 ## 동작 범위
