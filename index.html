@@ -673,6 +673,186 @@
     z-index: 99;
   }
   .loading-bar.show { transform: scaleX(0.82); }
+
+  /* ---------- 도움말(?) 버튼 & 팝업 ---------- */
+  .card { position: relative; }
+  .card-hd { flex-wrap: wrap; row-gap: 4px; }
+  .hd-r { display: flex; align-items: center; gap: 4px; margin-left: auto; flex-shrink: 0; min-width: 0; }
+  .help-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+    font-family: inherit;
+    line-height: 1;
+  }
+  .help-btn::after { content: ""; position: absolute; inset: -6px; } /* 터치 영역 44px */
+  .help-ico {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: #f4f1ea;
+    border: 1px solid #e4ddcf;
+    color: #6b6252;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .help-btn:active .help-ico,
+  .help-btn:focus-visible .help-ico { background: var(--gold-bg); border-color: var(--gold-border); color: var(--gold); }
+  .help-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 999px; }
+
+  .tile.has-help { position: relative; }
+  .tile.has-help .tl { padding-right: 24px; }
+  .tile.has-help > .help-btn { position: absolute; top: 3px; right: 3px; width: 30px; height: 30px; }
+  .tile.has-help > .help-btn .help-ico { width: 20px; height: 20px; font-size: 11px; }
+
+  .help-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .help-modal.open { display: flex; }
+  .help-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+  .help-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: 86vh;
+    max-height: 86dvh;
+    background: var(--card);
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.22);
+    display: flex;
+    flex-direction: column;
+    animation: helpRise .18s ease-out;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  @keyframes helpRise { from { transform: translateY(18px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
+  @media (min-width: 640px) {
+    .help-modal { align-items: center; padding: 20px; }
+    .help-sheet { border-radius: 20px; max-height: 82vh; }
+  }
+  .help-sheet-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 16px 10px 20px;
+    border-bottom: 1px solid var(--sub);
+    flex-shrink: 0;
+  }
+  .help-sheet-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    min-width: 0;
+  }
+  .help-close {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid var(--line);
+    background: var(--sub);
+    color: var(--text);
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+    font-family: inherit;
+    line-height: 1;
+  }
+  .help-close::after { content: ""; position: absolute; inset: -5px; }
+  .help-body {
+    padding: 14px 20px 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text);
+    overscroll-behavior: contain;
+  }
+  .help-lead {
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-border);
+    color: #6b4500;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+  }
+  .help-sec { margin: 14px 0 0; }
+  .help-sec:first-child { margin-top: 0; }
+  .help-h {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.01em;
+    margin-bottom: 5px;
+  }
+  .help-body p { margin: 0 0 6px; }
+  .help-body ul { margin: 0; padding-left: 18px; }
+  .help-body li { margin: 3px 0; }
+  .help-body strong { font-weight: 800; }
+  .help-formula {
+    display: block;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: var(--sub);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .help-live {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--blue-bg);
+    border: 1px solid #d6e2ff;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .help-live .row { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; }
+  .help-live .row span:first-child { flex-shrink: 0; max-width: 46%; }
+  .help-live .row span:last-child { font-weight: 800; text-align: right; }
+  .help-bad { color: var(--red); font-weight: 800; }
+  .help-good { color: var(--mint); font-weight: 800; }
+  .help-foot {
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  body.help-open { overflow: hidden; }
 </style>
 </head>
 <body>
@@ -766,7 +946,10 @@
       <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--sub);">🌐 시장 전체 기준 · 선택한 종목과 무관한 공통 거시·심리 지표</div>
       <div class="card-hd">
         <h2>주요 지수</h2>
-        <span class="meta num" id="macroTime"></span>
+        <div class="hd-r">
+          <span class="meta num" id="macroTime"></span>
+          <button type="button" class="help-btn" data-help="indices" aria-label="주요 지수 설명"><span class="help-ico" aria-hidden="true">?</span></button>
+        </div>
       </div>
       <div class="grid2" id="indicesGrid"></div>
     </div>
@@ -783,6 +966,18 @@
   <div class="disclaimer">
     ※ 본 앱의 지표·신호는 공개 시세(Yahoo Finance) 기반의 투자 참고용 정보이며 매매 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.<br/>
     GitHub Pages 정적 웹 · 한국장 마감 후 16:07 / 미국장 마감 후 06:17 KST 자동 갱신 · 데이터 기준 <span id="genAtFoot" class="num">-</span>
+  </div>
+</div>
+
+<!-- 도움말(?) 팝업 -->
+<div class="help-modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" aria-hidden="true">
+  <div class="help-backdrop" data-help-close></div>
+  <div class="help-sheet" role="document">
+    <div class="help-sheet-hd">
+      <div class="help-sheet-title" id="helpTitle"></div>
+      <button type="button" class="help-close" id="helpClose" aria-label="도움말 닫기">✕</button>
+    </div>
+    <div class="help-body" id="helpBody"></div>
   </div>
 </div>
 
@@ -1033,9 +1228,12 @@
     const mktLbl = s.market === "KR" ? "국장" : "미장";
 
     document.getElementById("heroCard").innerHTML = `
+      <div class="card-hd" style="margin-bottom:8px;">
+        <span class="hero-eyebrow">3초 판단 · ${esc(s.name)}</span>
+        <div class="hd-r">${hbtn("score", "종합 점수·3초 판단 설명")}</div>
+      </div>
       <div class="hero-top">
         <div>
-          <div class="hero-eyebrow">3초 판단 · ${esc(s.name)}</div>
           <div class="hero-status ${statusCls}">${esc(s.heroStatus)}</div>
           <div class="hero-sub">탈출 ${escSt}단계 · ${escSt >= 2 || s.below100 ? "물타기 금지" : "분할 대응 가능"}</div>
         </div>
@@ -1050,22 +1248,26 @@
         <span class="pill">${mktLbl} · ${ivLbl}</span>
       </div>
       <div class="grid4">
-        <div class="tile">
+        <div class="tile has-help">
+          ${hbtn("buy1", "1차 진입가 설명")}
           <div class="tl">1차 진입가</div>
           <div class="tv mint num">${fmtPrice(lv.buy1, s.currency)}</div>
           <div class="ts num">${fmtSignedPct(lv.buy1Pct)}</div>
         </div>
-        <div class="tile">
+        <div class="tile has-help">
+          ${hbtn("stop", "손절가 설명")}
           <div class="tl">손절가</div>
           <div class="tv red num">${fmtPrice(lv.stop, s.currency)}</div>
           <div class="ts num">${fmtSignedPct(lv.stopPct)}</div>
         </div>
-        <div class="tile">
+        <div class="tile has-help">
+          ${hbtn("tp1", "1차 목표가 설명")}
           <div class="tl">1차 목표가</div>
           <div class="tv gold num">${fmtPrice(lv.tp1, s.currency)}</div>
           <div class="ts num">손익비 1:${lv.rrEntry}</div>
         </div>
-        <div class="tile">
+        <div class="tile has-help">
+          ${hbtn("weight", "권장 비중·ATR 설명")}
           <div class="tl">권장 비중</div>
           <div class="tv num">≤${s.recWeight}%</div>
           <div class="ts num">ATR ${s.atrPct}%</div>
@@ -1086,7 +1288,10 @@
           <div><span class="qname">${esc(s.name)}</span><span class="qtkr">${esc(s.ticker)}</span></div>
           <div class="qmeta">${esc(s.exchange)} · 기준 ${s.date}</div>
         </div>
-        <button class="star-btn ${inWatch ? "" : "off"}" id="starToggle">${inWatch ? "★ 관심종목" : "☆ 추가"}</button>
+        <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
+          <button class="star-btn ${inWatch ? "" : "off"}" id="starToggle">${inWatch ? "★ 관심종목" : "☆ 추가"}</button>
+          ${hbtn("price", "시세 기준 설명")}
+        </div>
       </div>
       <div class="price-line">
         <div class="price-big num ${isUp ? "up" : "dn"}">${fmtPrice(s.price, s.currency)}</div>
@@ -1119,25 +1324,32 @@
     document.getElementById("safetyCard").innerHTML = `
       <div class="card-hd">
         <h2>가격 안전장치 4</h2>
-        <span class="meta num">손익비 1:${lv.rrEntry} (현재 진입 시 1:${lv.rrNow})</span>
+        <div class="hd-r">
+          <span class="meta num">손익비 1:${lv.rrEntry} (현재 진입 시 1:${lv.rrNow})</span>
+          ${hbtn("rr", "손익비 자세히 보기")}
+        </div>
       </div>
       <div class="grid2">
-        <div class="tile">
+        <div class="tile has-help">
+          ${hbtn("breakout", "상단 돌파 기준 설명")}
           <div class="tl">상단 돌파 · 홀딩</div>
           <div class="tv blue num">${fmtPrice(lv.breakout, s.currency)}</div>
           <div class="ts num">현재 대비 ${fmtSignedPct(lv.breakoutPct)}</div>
         </div>
-        <div class="tile">
+        <div class="tile has-help">
+          ${hbtn("tp1", "1차 목표가 설명")}
           <div class="tl">1차 분할 익절</div>
           <div class="tv gold num">${fmtPrice(lv.tp1, s.currency)}</div>
           <div class="ts num">1차 매수 대비 ${fmtSignedPct(lv.tp1PctFromBuy)}</div>
         </div>
-        <div class="tile">
+        <div class="tile has-help">
+          ${hbtn("buy1", "1차·2차 진입가 설명")}
           <div class="tl">깨지면 안 되는 지지</div>
           <div class="tv mint num">${fmtPrice(lv.buy1, s.currency)}</div>
           <div class="ts num">2차 바닥 ${fmtPrice(lv.buy2, s.currency)}</div>
         </div>
-        <div class="tile">
+        <div class="tile has-help">
+          ${hbtn("stop", "손절가 설명")}
           <div class="tl">최종 손절</div>
           <div class="tv red num">${fmtPrice(lv.stop, s.currency)}</div>
           <div class="ts num">현재 대비 ${fmtSignedPct(lv.stopPct)}</div>
@@ -1148,7 +1360,10 @@
     document.getElementById("criteriaCard").innerHTML = `
       <div class="card-hd">
         <h2>매수 · 매도 기준</h2>
-        <span class="meta">${s.below100 ? "하락 추세 — 패닉 매수만" : "추세 유지 — 눌림 분할"}</span>
+        <div class="hd-r">
+          <span class="meta">${s.below100 ? "하락 추세 — 패닉 매수만" : "추세 유지 — 눌림 분할"}</span>
+          ${hbtn("criteria", "매수·매도 4조건 설명")}
+        </div>
       </div>
       <div class="cond-group">
         <div class="cond-title num">매수 4조건 (${s.buyHits}/4 충족)</div>
@@ -1172,7 +1387,7 @@
     const hdrEl = document.getElementById("chartStockHdr");
     if (hdrEl) {
       const isUp = s.change >= 0;
-      hdrEl.innerHTML = `<div style="min-width:0;"><h2 style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><span>${esc(s.name)}</span><span class="qtkr" style="margin-left:0;">${esc(s.ticker)}</span></h2></div><div class="num" style="text-align:right;flex-shrink:0;"><div style="font-size:15px;font-weight:800;color:${isUp ? "var(--red)" : "var(--blue)"};">${fmtPrice(s.price, s.currency)}</div><div style="font-size:11px;font-weight:700;color:${isUp ? "var(--red)" : "var(--blue)"};">${isUp ? "▲ +" : "▼ "}${s.changePct.toFixed(2)}%</div></div>`;
+      hdrEl.innerHTML = `<div style="min-width:0;"><h2 style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;"><span>${esc(s.name)}</span><span class="qtkr" style="margin-left:0;">${esc(s.ticker)}</span></h2></div><div style="display:flex;align-items:center;gap:4px;flex-shrink:0;"><div class="num" style="text-align:right;"><div style="font-size:15px;font-weight:800;color:${isUp ? "var(--red)" : "var(--blue)"};">${fmtPrice(s.price, s.currency)}</div><div style="font-size:11px;font-weight:700;color:${isUp ? "var(--red)" : "var(--blue)"};">${isUp ? "▲ +" : "▼ "}${s.changePct.toFixed(2)}%</div></div>${hbtn("chart", "차트 읽는 법")}</div>`;
     }
     const isAgg = state.interval !== "1d";
     const all = getChartBars();
@@ -1379,7 +1594,10 @@
     document.getElementById("signalsCard").innerHTML = `
       <div class="card-hd">
         <h2>최근 타점 신호</h2>
-        <span class="meta">Yahoo Finance 일봉${isAgg ? " 기준" : ""}</span>
+        <div class="hd-r">
+          <span class="meta">Yahoo Finance 일봉${isAgg ? " 기준" : ""}</span>
+          ${hbtn("signals", "최근 타점 신호 설명")}
+        </div>
       </div>
       ${(s.signals && s.signals.length) ? s.signals.map(sg => `
         <div class="sig-row">
@@ -1411,7 +1629,10 @@
     document.getElementById("macroFrameCard").innerHTML = `
       <div class="card-hd">
         <h2>시장 환경 · 거시 방어 프레임</h2>
-        <span class="meta">${esc(m.defenseBadge)}</span>
+        <div class="hd-r">
+          <span class="meta">${esc(m.defenseBadge)}</span>
+          ${hbtn("macro", "시장 환경·탈출/회복 단계 설명")}
+        </div>
       </div>
       <div class="pill-row" style="margin-top:0;">
         <span class="pill warn">${esc(m.defenseBadge)}</span>
@@ -1472,7 +1693,10 @@
     document.getElementById("fgCard").innerHTML = `
       <div class="card-hd">
         <h2>공포탐욕 지수</h2>
-        <span class="meta num">${fg ? fg.date : ""}</span>
+        <div class="hd-r">
+          <span class="meta num">${fg ? fg.date : ""}</span>
+          ${hbtn("fg", "공포탐욕 지수 설명")}
+        </div>
       </div>
       <div class="fg-tabs">
         ${fgNames.map(([k, n]) => `<button class="seg-btn ${state.fgKey === k ? "active" : ""}" data-fg="${k}">${n}</button>`).join("")}
@@ -1541,7 +1765,10 @@
       ${scoreHdr}
       <div class="card-hd">
         <h2>다중 관점 스코어카드 — 매매법 4개 합의</h2>
-        <span class="meta num">${s.date}</span>
+        <div class="hd-r">
+          <span class="meta num">${s.date}</span>
+          ${hbtn("scorecard", "4관점 스코어카드 설명")}
+        </div>
       </div>
       <div class="score-hero">
         <svg width="84" height="84" viewBox="0 0 84 84" style="flex-shrink:0;">
@@ -1618,7 +1845,10 @@
       </div>
       <div class="card-hd" style="margin-bottom:6px;">
         <h2>${st.title}</h2>
-        <span class="pill gold num">적합도 ${st.fit}</span>
+        <div class="hd-r">
+          <span class="pill gold num">적합도 ${st.fit}</span>
+          ${hbtn("style", "성향별 전략 설명")}
+        </div>
       </div>
       <div class="kv-row"><strong>상황</strong><span>${esc(st.sit)}</span></div>
       <div class="kv-row"><strong>진입</strong><span class="num">${esc(st.entry)}</span></div>
@@ -1632,6 +1862,468 @@
       });
     });
   }
+
+  // ---------- 도움말(?) 버튼 & 팝업 ----------
+  function hbtn(key, label) {
+    return `<button type="button" class="help-btn" data-help="${key}" aria-label="${esc(label || "설명 보기")}"><span class="help-ico" aria-hidden="true">?</span></button>`;
+  }
+  function hSec(title, html) {
+    return `<div class="help-sec"><div class="help-h">${title}</div>${html}</div>`;
+  }
+  function hNum(v, digits) {
+    const n = Number(v);
+    if (v === null || v === undefined || !isFinite(n)) return "-";
+    const d = digits === undefined ? 0 : digits;
+    const parts = Math.abs(n).toFixed(d).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (n < 0 ? "-" : "") + parts.join(".");
+  }
+  function hRound(v, cur) {
+    const n = Number(v);
+    if (v === null || v === undefined || !isFinite(n)) return NaN;
+    return cur === "KRW" ? Math.round(n) : Math.round(n * 100) / 100;
+  }
+  function hP(v, cur) {
+    if (v === null || v === undefined || !isFinite(Number(v))) return "미확인";
+    const n = hRound(v, cur);
+    if (cur === "KRW") return hNum(n, 0) + "원";
+    const s = hNum(Math.abs(n), 2);
+    return (n < 0 ? "-$" : "$") + s;
+  }
+  function hPct(v) {
+    if (v === null || v === undefined || !isFinite(Number(v))) return "-";
+    const n = Number(v);
+    return (n >= 0 ? "+" : "") + n.toFixed(1) + "%";
+  }
+  function hWon(n) {
+    return hNum(Math.round(Number(n)), 0) + "원";
+  }
+  function hRatioAmt(ratio) {
+    const r = Number(ratio);
+    if (ratio === null || ratio === undefined || !isFinite(r) || r <= 0) return null;
+    return Math.round(r * 10000);
+  }
+  function hRatioWord(ratio) {
+    const amt = hRatioAmt(ratio);
+    if (amt === null) return "계산 불가";
+    return `1만 원 걸고 약 <strong>${hWon(amt)}</strong>을 따러 들어가는 꼴`;
+  }
+  function hLive(rows) {
+    return `<div class="help-live">${rows.map(r => `<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("")}</div>`;
+  }
+  function hNoData() {
+    return `<p style="margin:0;color:var(--muted);">종목 데이터를 불러오면 현재 종목 숫자로 바로 계산해 드려요.</p>`;
+  }
+
+  const HELP = {
+    rr: {
+      title: "손익비 — 1원 잃을 각오로 몇 원 버나",
+      lead: "“1원 잃을 각오로 몇 원 벌러 들어가느냐”의 비율이에요. <strong>1 : 2</strong>면 1만 원 걸고 2만 원을 따러 들어가는 셈!",
+      body: function (s) {
+        if (!s || !s.levels) return hNoData();
+        const lv = s.levels, cur = s.currency, nm = esc(s.name);
+        const rrNow = Number(lv.rrNow), rrEnt = Number(lv.rrEntry);
+        const nowUp = hRound(lv.tp1 - s.price, cur), nowDn = hRound(s.price - lv.stop, cur);
+        const entUp = hRound(lv.tp1 - lv.buy1, cur), entDn = hRound(lv.buy1 - lv.stop, cur);
+        const nowOk = nowUp > 0 && nowDn > 0;
+        const entOk = entUp > 0 && entDn > 0;
+        const rows = [
+          [`① 지금 <strong>${hP(s.price, cur)}</strong>에 산다면`,
+            nowOk ? `+${hP(nowUp, cur)} / −${hP(nowDn, cur)} → <strong class="${rrNow >= 2 ? "help-good" : "help-bad"}">1 : ${lv.rrNow}</strong>` : "목표·손절 범위 밖"],
+          [`② 1차 진입가 <strong>${hP(lv.buy1, cur)}</strong>에 산다면`,
+            entOk ? `+${hP(entUp, cur)} / −${hP(entDn, cur)} → <strong class="${rrEnt >= 2 ? "help-good" : "help-bad"}">1 : ${lv.rrEntry}</strong>` : "목표·손절 범위 밖"],
+        ];
+        return hSec("한 줄 계산", `<span class="help-formula">손익비 = (1차 목표가 − 진입가) ÷ (진입가 − 손절가)</span>
+          <p style="margin-top:6px;font-size:12.5px;color:var(--muted);">목표가까지 가면 버는 돈 ÷ 손절가까지 가면 잃는 돈. 숫자가 클수록 손해 대비 이익이 커요.</p>`)
+        + hSec(`지금 ${nm} 숫자로 보면`, hLive(rows) + `
+          <p style="margin-top:8px;">· 지금 사면: ${nowOk ? hRatioWord(rrNow) : "현재가가 목표가 위이거나 손절가 아래예요."} ${nowOk ? (rrNow >= 2 ? "✅" : "❌") : ""}<br/>· 1차 진입가에 사면: ${entOk ? hRatioWord(rrEnt) : "목표·손절 범위 밖"} ${entOk ? (rrEnt >= 2 ? "✅" : "❌") : ""}</p>`)
+        + hSec("보는 팁", `<ul>
+            <li>보통 <strong>1 : 2 이상</strong>(1만 원 걸고 2만 원 이상)일 때만 들어가는 게 기본이에요.</li>
+            <li><strong>1 : 1 미만</strong>(예: 1 : 0.5)이면 이겨도 5천 원, 지면 1만 원 — 가성비가 안 좋아 <strong>관망</strong>이에요.</li>
+            <li>손익비는 “목표가에 닿으면 / 손절가에 닿으면”을 가정한 계산이지, 이길 확률이 아니에요.</li>
+          </ul>`);
+      }
+    },
+    tp1: {
+      title: "1차 목표가 — 1차 분할 익절 라인",
+      lead: "직전 한 달 고점 부근에서 '<strong>일부만</strong>' 익절하는 첫 번째 목표 가격이에요.",
+      body: function (s) {
+        if (!s || !s.levels) return hNoData();
+        const lv = s.levels, cur = s.currency;
+        const fromNow = s.price > 0 ? (lv.tp1 / s.price - 1) * 100 : null;
+        return hSec("계산 공식", `<span class="help-formula">1차 목표가 = max(최근 20거래일 장중 최고가, 1차 진입가 × 1.12)</span>
+          <p style="margin-top:6px;font-size:12.5px;color:var(--muted);">'최근 20거래일 중 가장 높았던 가격'과 '1차 진입가 +12%' 중 <strong>더 높은 쪽</strong>을 써요.</p>`)
+        + hSec(`지금 ${esc(s.name)} 기준`, hLive([
+            ["1차 목표가", `<strong>${hP(lv.tp1, cur)}</strong>`],
+            ["현재가 대비", hPct(fromNow)],
+            ["1차 진입가 대비", hPct(lv.tp1PctFromBuy)],
+            ["1차 진입가", hP(lv.buy1, cur)]
+          ]))
+        + hSec("보는 팁", `<ul>
+            <li>목표가에 닿으면 <strong>전부가 아니라 일부만</strong> 익절 — 나머지는 '상단 돌파 기준' 위에서 홀딩해 볼 수 있어요.</li>
+            <li>최근 20거래일 고점이 뒤로 밀려 20거래일 밖으로 빠지면 <strong>다음 고점으로 자동으로 내려와요.</strong> 그래서 목표가가 며칠마다 바뀔 수 있어요.</li>
+          </ul>`);
+      }
+    },
+    buy1: {
+      title: "1차 진입가 · 2차 진입가 — 분할 매수 자리",
+      lead: "지금 사면 비싸니 '<strong>보수적으로 눌린 자리</strong>'에서 첫 번째로 줍는 가격이에요.",
+      body: function (s) {
+        if (!s || !s.levels) return hNoData();
+        const lv = s.levels, cur = s.currency;
+        return hSec("계산 공식", `<span class="help-formula">1차 진입가 = min(볼린저밴드 하단, 현재가 × 0.96)<br/>2차 진입가 = 1차 진입가 × 0.90 (−10% 추가 하락 자리)</span>
+          <p style="margin-top:6px;font-size:12.5px;color:var(--muted);">볼린저 하단 = 20일 평균보다 2표준편차 아래(= 많이 빠진 자리). '현재가 −4%'와 비교해 <strong>더 낮은 쪽</strong>에서만 담아요.</p>`)
+        + hSec(`지금 ${esc(s.name)} 기준`, hLive([
+            ["현재가", hP(s.price, cur)],
+            ["1차 진입가", `<strong class="help-good">${hP(lv.buy1, cur)}</strong> (현재가 대비 ${hPct(lv.buy1Pct)})`],
+            ["2차 진입가", `<strong>${hP(lv.buy2, cur)}</strong> (1차의 −10%)`],
+            ["최종 손절가", hP(lv.stop, cur)]
+          ]))
+        + hSec("보는 팁", `<ul>
+            <li>보통 1차에서 <strong>일부(1/3~1/2)</strong>만 담고, 더 빠지면 2차에서 추가 — 한 번에 다 사지 않아요.</li>
+            <li>1차 진입가는 '깨지면 안 되는 지지'예요. 종가가 이 아래로 밀리면 추세 훼손을 의심해요.</li>
+          </ul>`);
+      }
+    },
+    stop: {
+      title: "손절가 — 최종 방어선",
+      lead: "여기까지 내려오면 '내 생각이 틀렸다'고 인정하고 정리하는 마지막 가격이에요.",
+      body: function (s) {
+        if (!s || !s.levels) return hNoData();
+        const lv = s.levels, cur = s.currency;
+        const atrAmt = s.price * Number(s.atrPct) / 100;
+        const buffer = atrAmt * 0.5;
+        return hSec("계산 공식", `<span class="help-formula">손절가 = 2차 진입가 − (ATR × 0.5)</span>
+          <p style="margin-top:6px;font-size:12.5px;color:var(--muted);">2차 진입가에서 '하루 평균 출렁임(ATR)'의 절반만큼 여유를 빼 준 자리예요. 조금 흔들린다고 바로 털리지 않게 여유를 둔 거예요.</p>`)
+        + hSec(`지금 ${esc(s.name)} 기준`, hLive([
+            ["2차 진입가", hP(lv.buy2, cur)],
+            ["ATR (하루 평균 변동폭)", `약 ${hP(atrAmt, cur)} → × 0.5 = 약 ${hP(buffer, cur)}`],
+            ["최종 손절가", `<strong class="help-bad">${hP(lv.stop, cur)}</strong> (현재가 대비 ${hPct(lv.stopPct)})`]
+          ]))
+        + hSec("보는 팁", `<ul>
+            <li><strong>종가 기준</strong>으로 이 가격을 깨면 미련 없이 정리하는 게 원칙이에요.</li>
+            <li>손절 폭이 커 보이면 <strong>수량(비중)을 줄여서</strong> 들어가면 돼요 — '권장 비중'을 참고하세요.</li>
+          </ul>`);
+      }
+    },
+    breakout: {
+      title: "상단 돌파 기준 — 상승 전환 문턱",
+      lead: "이 가격 위로 올라서면 하락 추세를 벗어나 '<strong>상승 전환</strong>'으로 보는 기준이에요.",
+      body: function (s) {
+        if (!s || !s.levels) return hNoData();
+        const lv = s.levels, cur = s.currency;
+        return hSec("계산 공식", `<span class="help-formula">상단 돌파 기준 = max(최근 60거래일 최고가, 볼린저 상단)</span>
+          <p style="margin-top:6px;font-size:12.5px;color:var(--muted);">최근 60거래일 동안 가장 높았던 가격과 볼린저 상단(20일 평균 +2표준편차) 중 <strong>더 높은 값</strong>이에요.</p>`)
+        + hSec(`지금 ${esc(s.name)} 기준`, hLive([
+            ["상단 돌파 기준", `<strong>${hP(lv.breakout, cur)}</strong>`],
+            ["현재가 대비", hPct(lv.breakoutPct)],
+            ["현재가", hP(s.price, cur)],
+            ["1차 목표가", hP(lv.tp1, cur)]
+          ]))
+        + hSec("보는 팁", `<ul>
+            <li>돌파했다고 바로 추격 매수하기보다, <strong>돌파 유지(홀딩)</strong>되는지 보고 분할하는 쪽이 안전해요.</li>
+            <li>돌파 직후 다시 아래로 내려오면 '가짜 돌파'일 수 있어요.</li>
+          </ul>`);
+      }
+    },
+    weight: {
+      title: "권장 비중 · ATR — 변동성과 비중",
+      lead: "하루 출렁임(<strong>ATR</strong>)이 클수록 비중을 줄여, 한 종목이 흔들려도 계좌가 무너지지 않게 하는 기준이에요.",
+      body: function (s) {
+        if (!s) return hNoData();
+        const cur = s.currency;
+        const atrAmt = s.price * Number(s.atrPct) / 100;
+        return hSec("ATR이 뭐예요?", `<span class="help-formula">ATR(14) = 최근 14거래일 하루 변동폭(고가−저가, 갭 포함)의 평균<br/>ATR% = ATR ÷ 현재가 × 100</span>
+          <p style="margin-top:6px;font-size:12.5px;color:var(--muted);">'이 종목은 하루에 평균 몇 %씩 출렁이는가'를 나타내요. 2% 이하면 잔잔, 4% 안팎이면 보통, 6% 이상이면 거친 종목이에요.</p>`)
+        + hSec("권장 비중 공식", `<span class="help-formula">권장 비중 ≈ 1% ÷ (2 × ATR%) × 100 (최소 3% ~ 최대 15%)</span>
+          <p style="margin-top:6px;font-size:12.5px;color:var(--muted);">'손절까지 맞았을 때 계좌 손실이 1%를 넘지 않게' 넣을 수 있는 비중이에요. 예: ATR 4% → 1% ÷ 8% = 12.5% → 약 12%.</p>`)
+        + hSec(`지금 ${esc(s.name)} 기준`, hLive([
+            ["ATR%", `<strong>${s.atrPct}%</strong> (하루 평균 약 ±${hP(atrAmt, cur)})`],
+            ["권장 비중", `<strong>≤${s.recWeight}%</strong>`],
+            ["현재가", hP(s.price, cur)]
+          ]))
+        + hSec("보는 팁", `<ul>
+            <li>권장 비중은 <strong>그 종목에 넣을 수 있는 최대 한도</strong>예요. 1차·2차로 나눠서 담으면 더 안전해요.</li>
+            <li>ATR이 커지면(시장이 거칠어지면) 비중을 더 줄여요.</li>
+          </ul>`);
+      }
+    },
+    score: {
+      title: "3초 판단 · 종합 점수 (0~100)",
+      lead: "추세·역발상·수급·매크로 <strong>4가지 관점</strong>을 가중 합산한 참고용 점수예요. 높을수록 매수에 유리, 낮을수록 방어 쪽이에요.",
+      body: function (s, m) {
+        const escSt = m && m.escapeStage !== undefined ? m.escapeStage : null;
+        const recSt = m && m.recoveryStage !== undefined ? m.recoveryStage : null;
+        const live = [];
+        if (s) {
+          live.push(["종합 점수", `<strong>${s.totalScore} / 100</strong>`]);
+          live.push(["3초 판단", `<strong>${esc(s.heroStatus)}</strong> (${esc(s.summaryLabel)})`]);
+          live.push(["100일선 대비", `${hPct(s.diff100Pct)} (${s.below100 ? "하회" : "상회"})`]);
+        }
+        if (escSt !== null) live.push(["탈출 단계", `<strong>${escSt} / 4</strong> ${escSt >= 2 ? "(경고)" : "(안정)"}`]);
+        if (recSt !== null) live.push(["회복 단계", `<strong>${recSt} / 3</strong> ${recSt >= 2 ? "(회복 중)" : "(미회복)"}`]);
+        return hSec("계산 공식", `<span class="help-formula">종합 점수 = 추세 추종×25% + 평균 회귀×25% + 수급·가격행동×20% + 매크로·리스크×30%</span>`)
+        + hSec("3초 판단 기준", `<ul>
+            <li><strong>80점 이상</strong> — 분할 매수</li>
+            <li><strong>60~79점</strong> — 분할 관찰</li>
+            <li><strong>40~59점</strong> — 관망 · 현금 사수 (매수·매도 팽팽)</li>
+            <li><strong>40점 미만</strong> — 회피 · 현금 사수</li>
+          </ul>`)
+        + hSec("탈출 단계 (0~4) · 회복 단계 (0~3)", `<ul>
+            <li><strong>탈출 단계</strong>: ① VIX 22 이상 ② 달러인덱스(DXY) 106 이상 ③ 미 10년물 금리 5% 이상 ④ QQQ 200일선 하회 — 해당 개수만큼. <strong>2 이상이면 경고</strong> → 평단 아래 무리한 물타기 금지.</li>
+            <li><strong>회복 단계</strong>: ① QQQ가 20일선 위 3일 연속 ② VIX 5일 연속 18 미만 ③ QQQ 거래량 실린 상승 — 해당 개수만큼. <strong>2 이상이면 회복 중</strong> → 지지 확인된 종목만 분할.</li>
+          </ul>`)
+        + hSec("지금 기준", hLive(live))
+        + hSec("꼭 기억하세요", `<p style="margin:0;">이 점수는 <strong>참고용 지표이며 투자 자문이 아니에요.</strong> 점수 하나로 사고팔지 말고 가격 기준(진입가·목표가·손절가)과 함께 보고, 최종 판단과 책임은 본인에게 있어요.</p>`);
+      }
+    },
+    price: {
+      title: "시세 기준 — 정규장 종가로 계산해요",
+      lead: "이 앱의 모든 숫자는 '<strong>정규장 종가</strong>' 기준이에요. 한국 낮에 보이는 데이마켓(시간외) 가격이 아니에요.",
+      body: function (s) {
+        if (!s) return hNoData();
+        const cur = s.currency;
+        const up = Number(s.change) >= 0;
+        return hSec("화면의 숫자들", `<ul>
+            <li><strong>시가 · 고가 · 저가</strong>: 그날 정규장의 첫 가격 · 가장 높았던 가격 · 가장 낮았던 가격</li>
+            <li><strong>전일</strong>: 전 거래일 종가 — 등락(▲▼)과 등락률(%)의 기준</li>
+            <li><strong>거래량</strong>: 그날 거래된 주식 수</li>
+          </ul>`)
+        + hSec(`지금 ${esc(s.name)} 기준`, hLive([
+            ["종목 · 거래소", `${esc(s.name)} (${esc(s.ticker)}) · ${esc(s.exchange)}`],
+            ["기준일 (정규장 종가)", `<strong>${esc(s.date)}</strong>`],
+            ["종가", `<strong>${hP(s.price, cur)}</strong>`],
+            ["전일 대비", `${up ? "▲ +" : "▼ "}${hP(Math.abs(s.change), cur)} (${s.changePct.toFixed(2)}%)`],
+            ["시가 / 고가 / 저가", `${hP(s.open, cur)} / ${hP(s.high, cur)} / ${hP(s.low, cur)}`],
+            ["거래량", hNum(s.volume, 0)]
+          ]))
+        + hSec("왜 실시간 가격과 달라요?", `<ul>
+            <li>미국 정규장은 한국 새벽에 끝나서, 마감 후 반영되기 전까지는 <strong>기준일이 하루 전</strong>으로 보일 수 있어요.</li>
+            <li>한국 낮에 증권앱에 보이는 미국 주식 가격은 <strong>데이마켓(시간외)</strong> 가격이에요. 거래량이 적어 지표가 출렁이기 때문에 이 앱은 정규장 종가만 써요.</li>
+            <li>데이터가 오래됐다 싶으면 아래 <strong>↻ 새로고침</strong>을 눌러 주세요.</li>
+          </ul>`);
+      }
+    },
+    criteria: {
+      title: "매수 · 매도 4조건 — 과열/공포 체크",
+      lead: "주가가 '<strong>너무 빠졌는지(과매도)</strong>', '<strong>너무 올랐는지(과열)</strong>'를 숫자 4개로 재는 보조 지표예요.",
+      body: function (s) {
+        if (!s) return hNoData();
+        const curList = (s.buyConds || []).map(c => `${esc(c.label)} · 현재 <strong>${c.current}</strong> ${c.pass ? "✅" : ""}`).join("<br/>");
+        const sellList = (s.sellConds || []).map(c => `${esc(c.label)} · 현재 <strong>${c.current}</strong> ${c.pass ? "✅" : ""}`).join("<br/>");
+        return hSec("4개 지표 뜻", `<ul>
+            <li><strong>볼린저 %B</strong>: 볼린저밴드 안에서 현재가 위치(0=하단, 100=상단). ≤2면 하단 이탈(과매도), ≥96이면 상단 이탈(과열).</li>
+            <li><strong>스토캐스틱(14)</strong>: 최근 14일 고가~저가 범위에서 오늘 종가 위치. ≤15 바닥권, ≥88 천장권.</li>
+            <li><strong>CCI(20)</strong>: 평균 가격에서 얼마나 벗어났는지. ≤−130 과매도, ≥+140 과열.</li>
+            <li><strong>RSI(14)</strong>: 최근 14일 오른 힘 vs 내린 힘. ≤28 과매도, ≥75 과열.</li>
+          </ul>`)
+        + hSec("신호 규칙", `<ul>
+            <li><strong>매수(패닉) 신호</strong>: 매수 4조건을 <strong>모두(4/4)</strong> 충족한 날.</li>
+            <li><strong>매도(과열) 신호</strong>: 매도 4조건 중 <strong>3개 이상</strong> 충족한 날.</li>
+          </ul>`)
+        + hSec(`지금 ${esc(s.name)} 값`, hLive([
+            ["매수 조건 충족", `<strong>${s.buyHits} / 4</strong>`],
+            ["매도 조건 충족", `<strong>${s.sellHits} / 4</strong>`],
+            ["100일선", `${hP(s.ma100, s.currency)} ${s.below100 ? "하회 — 하락 추세" : "상회 — 추세 유지"}`]
+          ]) + `<p style="margin-top:8px;font-size:12.5px;">매수 조건<br/>${curList}</p><p style="margin-top:6px;font-size:12.5px;">매도 조건<br/>${sellList}</p>`)
+        + hSec("보는 팁", `<ul>
+            <li>100일선 위면 <strong>'추세 유지 — 눌림 분할'</strong>, 아래면 <strong>'하락 추세 — 패닉 매수만'</strong>(극단 과매도에서만 소액).</li>
+            <li>조건 몇 개가 맞았다고 바로 사기보다, 위의 가격 기준(진입가·손절가)과 함께 판단해요.</li>
+          </ul>`);
+      }
+    },
+    chart: {
+      title: "차트 읽는 법",
+      lead: "캔들·이동평균·볼린저·RSI를 한 화면에 담았어요. <strong>표시</strong> 버튼으로 필요한 것만 켜서 보세요.",
+      body: function () {
+        return hSec("그림 보는 법", `<ul>
+            <li><strong>캔들</strong>: 빨강 = 시가보다 종가 높음(상승), 파랑 = 낮음(하락). 위아래 꼬리는 그날 최고·최저.</li>
+            <li><strong>이동평균</strong>: MA5(노랑) · MA20(하늘) · MA60(보라) · MA100(회색 점선) — 최근 N일 종가 평균 = 그 기간 평균 매수 단가.</li>
+            <li><strong>볼린저밴드</strong>: 20일 평균 ±2표준편차. 가격이 밴드 안에서 얼마나 벗어났는지 봐요.</li>
+            <li><strong>RSI(14)</strong> 아래 칸: 70 위면 과열, 30 아래면 과매도.</li>
+            <li><strong>▲ / ▼ 신호</strong>: 과거 '매수(패닉)' / '매도(과열)' 났던 날.</li>
+            <li><strong>기준선</strong>: 돌파·익절·지지·손절 가격을 점선으로 표시. <strong>로그</strong>: 오르내림 폭이 큰 종목을 볼 때.</li>
+          </ul>`)
+        + hSec("기간 · 봉", `<ul>
+            <li><strong>일봉 / 주봉 / 월봉</strong>: 주봉·월봉은 일봉을 묶어 계산한 참고 차트예요. 점수·기준선·신호는 <strong>일봉 기준</strong>이에요.</li>
+            <li><strong>60봉 · 120봉 · 전체</strong>: 화면에 보여 줄 봉 개수. ◀ ▶ 이동, ＋ − 확대/축소.</li>
+          </ul>`);
+      }
+    },
+    signals: {
+      title: "최근 타점 신호",
+      lead: "과거에 이 종목이 '<strong>매수(패닉)</strong>' · '<strong>매도(과열)</strong>' 조건을 채웠던 날들이에요.",
+      body: function (s) {
+        const list = s && s.signals && s.signals.length
+          ? s.signals.map(sg => `${esc(sg.date)} · ${esc(sg.label)} · ${hP(sg.price, s.currency)}`).join("<br/>")
+          : "최근 구간에 조건을 채운 신호가 없어요.";
+        return hSec("어떤 조건이었나요?", `<ul>
+            <li><strong>매수(패닉)</strong>: 볼린저 %B≤12 + 스토캐스틱≤22 + CCI≤−100 + RSI≤36 — <strong>4개 모두</strong> 충족한 날.</li>
+            <li><strong>매도(과열)</strong>: 볼린저 %B≥96 · 스토캐스틱≥88 · CCI≥+140 · RSI≥75 중 <strong>3개 이상</strong> 충족한 날.</li>
+            <li>같은 종류의 신호는 최소 10봉 간격으로만 표시하고, 최근 6건까지 보여 줘요(일봉 기준).</li>
+          </ul>`)
+        + hSec("최근 신호", `<p style="margin:0;font-size:12.5px;">${list}</p>`)
+        + hSec("보는 팁", `<p style="margin:0;">신호가 났던 가격과 지금 가격을 비교해 보면 '그때 대비 얼마나 왔는지' 감이 와요. 신호가 났다고 그 가격에 다시 오는 건 아니에요.</p>`);
+      }
+    },
+    indices: {
+      title: "주요 지수 — 시장 온도계",
+      lead: "코스피·코스닥(국장), 나스닥·S&P 500(미장) 지수예요. 종목이 아니라 <strong>시장 전체</strong>의 분위기를 봐요.",
+      body: function (s, m) {
+        const rows = (m && m.indices ? m.indices : []).map(ix => [
+          `${esc(ix.name)} <span class="badge-mkt">${esc(ix.market)}</span>`,
+          ix.price !== undefined ? `<strong>${hNum(ix.price, 2)}</strong> (${(ix.pct || 0) >= 0 ? "+" : ""}${ix.pct}%${ix.date ? " · " + esc(ix.date) : ""})` : "미확인"
+        ]);
+        return hSec("읽는 법", `<ul>
+            <li>지수 = 대표 종목들을 묶은 평균. 지수가 오르면 시장 전반이 좋다는 뜻이에요.</li>
+            <li>▲ 빨강 = 전일 종가보다 상승, ▼ 파랑 = 하락.</li>
+            <li>국장과 미장은 거래 시간이 달라서 <strong>기준일이 서로 다를 수 있어요.</strong></li>
+          </ul>`)
+        + hSec("지금 값", rows.length ? hLive(rows) : `<p style="margin:0;color:var(--muted);">데이터를 불러오지 못했어요.</p>`)
+        + hSec("보는 팁", `<p style="margin:0;">지수는 개별 종목보다 '오늘 시장이 살 만한 분위기인지'를 보는 용도예요. 시장이 위험할 때는 종목이 좋아도 비중을 줄여요.</p>`);
+      }
+    },
+    macro: {
+      title: "시장 환경 · 거시 방어 프레임",
+      lead: "종목 하나가 좋아도 시장 전체가 위험하면 <strong>현금을 늘리라고</strong> 알려 주는 거시 경보판이에요. (선택 종목과 무관한 시장 전체 기준)",
+      body: function (s, m) {
+        if (!m) return hNoData();
+        const vix = m.vix, dxy = m.dxy, y10 = m.us10y, qqq = m.qqq;
+        return hSec("4개 거시 지표", `<ul>
+            <li><strong>VIX (공포지수)</strong>: 18 미만 안정 · 22 이상 경계. 주식이 얼마나 불안해서 흔들리는지.</li>
+            <li><strong>달러인덱스 (DXY)</strong>: 106 이상이면 달러 강세 → 위험자산(주식) 압박.</li>
+            <li><strong>미 10년물 금리</strong>: 4.5% 이상 성장주 부담 · 5% 이상 압박 심화.</li>
+            <li><strong>비트코인</strong>: 위험자산 심리 바로미터 (참고용).</li>
+          </ul>`)
+        + hSec("탈출 단계 (0~4) vs 회복 단계 (0~3)", `<ul>
+            <li><strong>탈출 단계</strong>: ① VIX≥22 ② DXY≥106 ③ 미 10년물≥5% ④ QQQ 200일선 하회 — 해당 개수만큼. 2 이상 <strong>경고</strong>, 3 <strong>강력 방어</strong>, 4 <strong>전면 방어</strong>.</li>
+            <li><strong>회복 단계</strong>: ① QQQ가 20일선 위 3일 연속 ② VIX 5일 연속 18 미만 ③ QQQ 거래량(20일 평균의 1.2배 이상) 실린 상승 — 해당 개수만큼. 2 이상이면 <strong>회복 중</strong>.</li>
+            <li><strong>지수환경 점수</strong> = 78 − 탈출×14 + 회복×7 − (VIX−16)×1.5 (0~100).</li>
+          </ul>`)
+        + hSec("지금 시장", hLive([
+            ["탈출 단계", `<strong class="${m.escapeStage >= 2 ? "help-bad" : "help-good"}">${m.escapeStage} / 4</strong> ${(m.escapeReasons || []).length ? "(" + esc(m.escapeReasons.join(", ")) + ")" : ""}`],
+            ["회복 단계", `<strong>${m.recoveryStage} / 3</strong> ${m.recoveryStage >= 2 ? "(회복 중)" : "(미회복)"}`],
+            ["방어 안내", `<strong>${esc(m.defenseBadge)}</strong><br/><span style="font-weight:600;">${esc(m.defenseGuide)}</span>`],
+            ["지수환경 점수", `<strong>${m.envScore}</strong>`],
+            ["VIX / DXY / 미10년물", `${vix ? vix.price : "-"} / ${dxy ? dxy.price : "-"} / ${y10 ? y10.price + "%" : "-"}`],
+            ["QQQ", qqq && qqq.price ? `$${qqq.price} · 100일선 ${qqq.below100 ? "하회" : "상회"} · 200일선 ${qqq.below200 ? "하회" : "상회"}` : "미확인"]
+          ]));
+      }
+    },
+    fg: {
+      title: "공포탐욕 지수 (0 = 극단 공포 · 100 = 극단 탐욕)",
+      lead: "시장 참여자들의 감정을 0~100으로 나타낸 지표예요. 0에 가까울수록 겁이 많아 많이 빠진 상태, 100에 가까울수록 탐욕으로 과열된 상태예요.",
+      body: function (s, m) {
+        const fgMap = { kospi: "코스피", kosdaq: "코스닥", crypto: "암호화폐", nasdaq: "나스닥", dow: "다우존스" };
+        const key = state.fgKey;
+        const fg = m && m.fearGreed ? m.fearGreed[key] : null;
+        if (!fg) return hSec("읽는 법", `<p style="margin:0;">데이터를 불러오지 못했어요.</p>`);
+        return hSec("점수 구간", `<ul>
+            <li><strong>24 이하</strong> 극단 공포 · <strong>44 이하</strong> 공포 · <strong>55 이하</strong> 중립 · <strong>75 이하</strong> 탐욕 · 그 위 극단 탐욕</li>
+          </ul>`)
+        + hSec("6개 축 (평균이 점수)", `<ul>
+            <li>지수 모멘텀(20봉 수익률) · 하락 변동성(낮을수록 탐욕) · RSI · 52주 고점 대비 위치 · 단기 추세(20일선 대비) · 장기 추세(100일선 대비)</li>
+            <li>6개 축 막대는 왼쪽(빨강·공포)에서 오른쪽(초록·탐욕) 방향이에요.</li>
+            <li>아래 막대 30개 = 최근 30일 흐름, 오른쪽 마지막 막대가 오늘 점수예요.</li>
+          </ul>`)
+        + hSec(`지금 ${fgMap[key] || key}`, hLive([
+            ["점수 · 구간", `<strong>${fg.score} / 100</strong> · ${esc(fg.label)} (${esc(fg.date)})`],
+            ["전일 / 1주", `${fg.compare.prev} / ${fg.compare.week}`],
+            ["1개월 / 1년", `${fg.compare.month} / ${fg.compare.year}`],
+            ["최근 30일", `최저 ${fg.min} · 평균 ${fg.avg} · 최고 ${fg.max}`]
+          ]))
+        + hSec("보는 팁", `<p style="margin:0;">'남들 다 공포일 때 사고, 다 탐욕일 때 팔기'의 역발상 참고용이에요. 공포탐욕 지수 하나만으로 매매하진 말고, 시장이 추세적으로 하락할 때는 공포가 오래갈 수 있어요.</p>`);
+      }
+    },
+    scorecard: {
+      title: "다중 관점 스코어카드 — 4개 매매법 합의",
+      lead: "서로 다른 4가지 관점으로 이 종목을 따로 채점(0~100)한 뒤, '<strong>몇 개가 같은 의견인지</strong>'를 보여 줘요.",
+      body: function (s) {
+        if (!s || !s.scorecard) return hNoData();
+        const sc = s.scorecard;
+        const persp = (sc.perspectives || []).map(p => `${esc(p.name)} — <strong>${p.score}</strong> · ${esc(p.status)}`);
+        return hSec("4가지 관점", `<ul>
+            <li><strong>추세 추종</strong>: 현재가가 20·60·100일선 위인지 — 오를 때 따라가는 매매법.</li>
+            <li><strong>평균 회귀·역발상</strong>: RSI·볼린저 %B가 과매도인지, 매수·매도 조건 충족도 — 많이 빠진 뒤 되돌림을 노림.</li>
+            <li><strong>수급·가격행동</strong>: 거래량 실린 상승인지, 20일선 위인지.</li>
+            <li><strong>매크로·리스크</strong>: 시장 탈출·회복 단계를 반영한 방어 점수.</li>
+          </ul>
+          <p style="margin-top:6px;font-size:12.5px;color:var(--muted);">관점별 점수 기준: <strong>65 이상 매수 · 40~64 대기 · 40 미만 회피</strong></p>`)
+        + hSec("합의 %와 진단", `<ul>
+            <li><strong>합의 %(도넛)</strong> = 가장 많은 의견의 개수 ÷ 4 × 100. 예: 4개 중 3개가 대기면 75% '대기 (관망)'.</li>
+            <li><strong>60봉 평균 단가</strong>: 현재가가 최근 60봉 평균 위면 '추세 지지 양호', 아래면 '본전 매물 압력 유의'.</li>
+            <li><strong>100일선 추세</strong>: 위면 중기 추세 유지, 아래면 보수적 접근.</li>
+            <li><strong>최근 윗꼬리 저항 체크</strong>: 최근 5봉 안에 20일 고점 부근에서 윗꼬리가 긴(전체 길이의 55% 이상) 캔들이 있으면 '가짜 돌파' 주의.</li>
+          </ul>`)
+        + hSec(`지금 ${esc(s.name)}`, hLive([
+            ["합의", `<strong>${sc.consensusPct}%</strong> · ${esc(sc.majorityLabel)}`],
+            ["의견 수", `대기 ${sc.waitCount} · 매수 ${sc.buyCount} · 회피 ${sc.avoidCount}`],
+            ["60봉 평균", `${hP(sc.avg60, s.currency)} 대비 현재가 ${sc.aboveAvg60 ? "위" : "아래"}`]
+          ]) + `<p style="margin-top:8px;font-size:12.5px;">${persp.join("<br/>")}</p>`);
+      }
+    },
+    style: {
+      title: "성향별 전략 3종",
+      lead: "같은 종목이라도 '<strong>어떤 스타일로 접근하느냐</strong>'에 따라 진입·손절·목표가 달라요. 탭을 눌러 내 스타일에 맞는 계획을 보세요.",
+      body: function (s, m) {
+        if (!s) return hNoData();
+        const fitTrend = s.below100 ? 38 : 82;
+        const fitContra = Math.min(96, 45 + s.buyHits * 13);
+        const fitDef = m ? Math.min(96, 55 + m.escapeStage * 12) : 78;
+        return hSec("3가지 스타일", `<ul>
+            <li><strong>추세추종형</strong>: 100일선 위에서 정배열 돌파를 따라가는 스타일. 100일선 아래면 '대기'.</li>
+            <li><strong>역발상 분할형</strong>: 매수 4조건이 많이 충족될수록 적합도 ↑. 1차·2차 진입가에 나눠 담는 스타일.</li>
+            <li><strong>보수적 방어형</strong>: 시장 탈출 단계가 높을수록 적합도 ↑. '현금 50%+, 1차 진입가 이하 소액만'.</li>
+            <li><strong>적합도 (0~100)</strong>: 이 종목이 그 스타일에 얼마나 잘 맞는지예요(높을수록 잘 맞음).</li>
+          </ul>`)
+        + hSec(`지금 ${esc(s.name)} 적합도`, hLive([
+            ["추세추종형", `<strong>${fitTrend}</strong>`],
+            ["역발상 분할형", `<strong>${fitContra}</strong>`],
+            ["보수적 방어형", `<strong>${fitDef}</strong>`]
+          ]));
+      }
+    }
+  };
+
+  function openHelp(key) {
+    const def = HELP[key];
+    if (!def) return;
+    const modal = document.getElementById("helpModal");
+    if (!modal) return;
+    const titleEl = document.getElementById("helpTitle");
+    const bodyEl = document.getElementById("helpBody");
+    if (titleEl) titleEl.textContent = def.title;
+    if (bodyEl) {
+      bodyEl.innerHTML = `<div class="help-lead">${def.lead}</div>`
+        + def.body(state.stock, state.macro)
+        + `<div class="help-foot">※ 참고용 지표이며 투자 자문이 아닙니다. 모든 매매 판단과 책임은 본인에게 있어요.</div>`;
+      bodyEl.scrollTop = 0;
+    }
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    if (document.body && document.body.classList) document.body.classList.add("help-open");
+  }
+  function closeHelp() {
+    const modal = document.getElementById("helpModal");
+    if (!modal || !modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    if (document.body && document.body.classList) document.body.classList.remove("help-open");
+  }
+  document.addEventListener("click", function (e) {
+    const t = e && e.target;
+    if (!t || !t.closest) return;
+    const hb = t.closest("[data-help]");
+    if (hb) {
+      if (e.preventDefault) e.preventDefault();
+      openHelp(hb.getAttribute("data-help"));
+      return;
+    }
+    if (t.closest("#helpClose") || t.closest(".help-backdrop")) closeHelp();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e && (e.key === "Escape" || e.key === "Esc")) closeHelp();
+  });
 
   function renderAll() {
     renderChips();
